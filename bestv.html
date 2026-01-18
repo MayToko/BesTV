@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>BESTV</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: #000;
+  color: #fff;
+  margin: 0;
+  padding: 0;
+}
+
+.header {
+  background: #111;
+  color: gold;
+  padding: 15px;
+  text-align: center;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.content {
+  padding: 20px;
+}
+
+pre {
+  background: #0a0a0a;
+  color: #fff;
+  padding: 15px;
+  border: 1px solid gold;
+  overflow-x: auto;
+}
+
+.footer {
+  text-align: center;
+  padding: 10px;
+  color: gold;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+  BESTV PLAYLIST
+</div>
+
+<div class="content">
+
+<h2>BESTV M3U Playlist</h2>
+
+<p>Playlist ini dibuat untuk keperluan pribadi BESTV</p>
+
+<pre id="playlist">
+Memuat playlist...
+</pre>
+
+</div>
+
+<div class="footer">
+  BESTV IPTV © 2025
+</div>
+
+<script>
+
+// Memuat isi file playlist secara otomatis
+fetch('playlist.m3u')
+.then(response => response.text())
+.then(data => {
+  document.getElementById("playlist").textContent = data;
+})
+.catch(err => {
+  document.getElementById("playlist").textContent =
+  "File playlist.m3u tidak ditemukan";
+});
+
+</script>
+
+</body>
+</html>
